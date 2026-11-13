@@ -10,6 +10,7 @@ export default function Groups() {
   return (
     <>
       <h1>Study Groups</h1>
+      <p className="subtitle">Find or create a study group for your modules.</p>
       <div className="card">
         <h3>Create a group</h3>
         <form onSubmit={create} className="row">

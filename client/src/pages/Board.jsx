@@ -11,6 +11,7 @@ export default function Board() {
   return (
     <>
       <h1>Discussion Board</h1>
+      <p className="subtitle">Ask questions and share knowledge.</p>
       <div className="card">
         <h3>New post</h3>
         <form onSubmit={create}>

@@ -10,15 +10,18 @@ export default function Layout() {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <h2>UniHub</h2>
-        <p className="muted">{user?.name}</p>
-        {link("/", "Dashboard")}
-        {link("/groups", "Study Groups")}
-        {link("/events", "Events")}
-        {link("/assignments", "Assignments")}
-        {link("/board", "Discussion Board")}
-        {link("/resources", "Resources")}
-        <button className="logout" onClick={() => { logout(); nav("/login"); }}>Logout</button>
+        <div className="brand">
+          <div className="logo">U</div>
+          <h2>UniHub</h2>
+        </div>
+        <div className="userchip">Signed in as <strong>{user?.name}</strong></div>
+        {link("/", "📊 Dashboard")}
+        {link("/groups", "👥 Study Groups")}
+        {link("/events", "📅 Events")}
+        {link("/assignments", "📝 Assignments")}
+        {link("/board", "💬 Discussion")}
+        {link("/resources", "📚 Resources")}
+        <button className="logout" onClick={() => { logout(); nav("/login"); }}>Sign out</button>
       </aside>
       <main className="content"><Outlet /></main>
     </div>

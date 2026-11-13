@@ -14,8 +14,9 @@ export default function Login() {
   };
   return (
     <div className="center">
-      <div className="card" style={{ width: 360 }}>
-        <h1>Login</h1>
+      <div className="auth-card">
+        <h1>Welcome back</h1>
+        <p className="subtitle">Sign in to UniHub</p>
         {err && <p style={{ color: "red", marginBottom: 12 }}>{err}</p>}
         <form onSubmit={submit}>
           <input className="input" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />

@@ -10,10 +10,12 @@ export default function Dashboard() {
   return (
     <>
       <h1>Dashboard</h1>
-      <div className="grid">
-        <div className="card"><h3>Study Groups</h3><p>{data.groups.length} groups</p></div>
-        <div className="card"><h3>Events</h3><p>{data.events.length} upcoming</p></div>
-        <div className="card"><h3>Assignments</h3><p>{data.assignments.length} tracked</p></div>
+      <p className="subtitle">Welcome back — here's your academic overview.</p>
+      <div className="stats-grid">
+        <div className="stat-card"><div className="label">Study Groups</div><div className="value">{data.groups.length}</div></div>
+        <div className="stat-card"><div className="label">Events</div><div className="value">{data.events.length}</div></div>
+        <div className="stat-card"><div className="label">Assignments</div><div className="value">{data.assignments.length}</div></div>
+        <div className="stat-card"><div className="label">Pending</div><div className="value">{data.assignments.filter(a=>a.status!=="done").length}</div></div>
       </div>
       <div className="card">
         <h3>Upcoming Deadlines</h3>

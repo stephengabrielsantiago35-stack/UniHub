@@ -10,6 +10,7 @@ export default function Events() {
   return (
     <>
       <h1>Events Calendar</h1>
+      <p className="subtitle">University events and activities.</p>
       <div className="card">
         <h3>Add event</h3>
         <form onSubmit={create} className="row">

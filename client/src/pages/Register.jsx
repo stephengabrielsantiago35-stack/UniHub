@@ -13,8 +13,9 @@ export default function Register() {
   };
   return (
     <div className="center">
-      <div className="card" style={{ width: 400 }}>
-        <h1>Register</h1>
+      <div className="auth-card">
+        <h1>Create account</h1>
+        <p className="subtitle">Join UniHub</p>
         {err && <p style={{ color: "red", marginBottom: 12 }}>{err}</p>}
         <form onSubmit={submit}>
           <input className="input" placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />

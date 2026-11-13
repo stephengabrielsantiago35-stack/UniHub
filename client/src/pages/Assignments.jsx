@@ -11,6 +11,7 @@ export default function Assignments() {
   return (
     <>
       <h1>Assignment Tracker</h1>
+      <p className="subtitle">Track deadlines and progress.</p>
       <div className="card">
         <h3>Add assignment</h3>
         <form onSubmit={create} className="row">

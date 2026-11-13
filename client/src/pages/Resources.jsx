@@ -9,6 +9,7 @@ export default function Resources() {
   return (
     <>
       <h1>Shared Resources</h1>
+      <p className="subtitle">Share and discover academic materials.</p>
       <div className="card">
         <h3>Share a resource</h3>
         <form onSubmit={create} className="row">
