@@ -3,8 +3,10 @@ import api from "../api/axios.js";
 export default function Groups() {
   const [groups, setGroups] = useState([]);
   const [form, setForm] = useState({ name: "", subject: "", description: "" });
+  const [q, setQ] = useState("");
   const load = () => api.get("/groups").then((r) => setGroups(r.data));
   useEffect(() => { load(); }, []);
+  const filtered = groups.filter((g) => (g.name + g.subject + g.description).toLowerCase().includes(q.toLowerCase()));
   const create = async (e) => { e.preventDefault(); await api.post("/groups", form); setForm({ name: "", subject: "", description: "" }); load(); };
   const join = async (id) => { await api.post(`/groups/${id}/join`); load(); };
   return (
@@ -20,8 +22,11 @@ export default function Groups() {
           <button className="btn">Create</button>
         </form>
       </div>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <input className="input" placeholder="Search groups by name, subject..." value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
       <div className="grid">
-        {groups.map((g) => (
+        {filtered.map((g) => (
           <div className="item" key={g._id}>
             <h3>{g.name}</h3>
             <p className="muted2">{g.subject}</p>

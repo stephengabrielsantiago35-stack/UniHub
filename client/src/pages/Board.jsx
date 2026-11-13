@@ -4,8 +4,10 @@ export default function Board() {
   const [posts, setPosts] = useState([]);
   const [form, setForm] = useState({ title: "", body: "", tags: "" });
   const [reply, setReply] = useState({});
+  const [q, setQ] = useState("");
   const load = () => api.get("/posts").then((r) => setPosts(r.data));
   useEffect(() => { load(); }, []);
+  const filtered = posts.filter((p) => (p.title + p.body + (p.tags||[]).join(" ")).toLowerCase().includes(q.toLowerCase()));
   const create = async (e) => { e.preventDefault(); await api.post("/posts", { title: form.title, body: form.body, tags: form.tags.split(",").map((t) => t.trim()).filter(Boolean) }); setForm({ title: "", body: "", tags: "" }); load(); };
   const replyTo = async (id) => { await api.post(`/posts/${id}/reply`, { body: reply[id] }); setReply({ ...reply, [id]: "" }); load(); };
   return (
@@ -21,7 +23,10 @@ export default function Board() {
           <button className="btn">Post</button>
         </form>
       </div>
-      {posts.map((p) => (
+      <div className="card" style={{ marginBottom: 16 }}>
+        <input className="input" placeholder="Search posts..." value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
+      {filtered.map((p) => (
         <div className="card" key={p._id}>
           <h3>{p.title}</h3>
           <p className="muted2">by {p.author?.name} — {new Date(p.createdAt).toLocaleString()}</p>

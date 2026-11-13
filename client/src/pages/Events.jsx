@@ -3,8 +3,10 @@ import api from "../api/axios.js";
 export default function Events() {
   const [events, setEvents] = useState([]);
   const [form, setForm] = useState({ title: "", description: "", date: "", location: "" });
+  const [q, setQ] = useState("");
   const load = () => api.get("/events").then((r) => setEvents(r.data));
   useEffect(() => { load(); }, []);
+  const filtered = events.filter((e) => (e.title + e.location + e.description).toLowerCase().includes(q.toLowerCase()));
   const create = async (e) => { e.preventDefault(); await api.post("/events", form); setForm({ title: "", description: "", date: "", location: "" }); load(); };
   const rsvp = async (id) => { await api.post(`/events/${id}/rsvp`); load(); };
   return (
@@ -21,8 +23,11 @@ export default function Events() {
           <button className="btn">Add</button>
         </form>
       </div>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <input className="input" placeholder="Search events..." value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
       <div className="grid">
-        {events.map((ev) => (
+        {filtered.map((ev) => (
           <div className="item" key={ev._id}>
             <h3>{ev.title}</h3>
             <p className="muted2">{new Date(ev.date).toLocaleString()} — {ev.location}</p>

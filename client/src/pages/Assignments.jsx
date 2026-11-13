@@ -3,8 +3,15 @@ import api from "../api/axios.js";
 export default function Assignments() {
   const [items, setItems] = useState([]);
   const [form, setForm] = useState({ title: "", module: "", dueDate: "", notes: "", status: "todo" });
+  const [q, setQ] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const load = () => api.get("/assignments").then((r) => setItems(r.data));
   useEffect(() => { load(); }, []);
+  const filtered = items.filter((a) => {
+    const matchQ = (a.title + a.module).toLowerCase().includes(q.toLowerCase());
+    const matchS = statusFilter === "all" || a.status === statusFilter;
+    return matchQ && matchS;
+  });
   const create = async (e) => { e.preventDefault(); await api.post("/assignments", form); setForm({ title: "", module: "", dueDate: "", notes: "", status: "todo" }); load(); };
   const updateStatus = async (id, status) => { await api.put(`/assignments/${id}`, { status }); load(); };
   const remove = async (id) => { await api.delete(`/assignments/${id}`); load(); };
@@ -24,8 +31,16 @@ export default function Assignments() {
           <button className="btn">Add</button>
         </form>
       </div>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="row">
+          <input className="input" placeholder="Search assignments..." value={q} onChange={(e) => setQ(e.target.value)} />
+          <select className="input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ maxWidth: 180 }}>
+            <option value="all">All statuses</option><option value="todo">To do</option><option value="in-progress">In progress</option><option value="done">Done</option>
+          </select>
+        </div>
+      </div>
       <div className="grid">
-        {items.map((a) => (
+        {filtered.map((a) => (
           <div className="item" key={a._id}>
             <h3>{a.title}</h3>
             <p className="muted2">{a.module} — due {new Date(a.dueDate).toLocaleDateString()}</p>

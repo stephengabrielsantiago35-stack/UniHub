@@ -3,8 +3,10 @@ import api from "../api/axios.js";
 export default function Resources() {
   const [items, setItems] = useState([]);
   const [form, setForm] = useState({ title: "", description: "", url: "", subject: "" });
+  const [q, setQ] = useState("");
   const load = () => api.get("/resources").then((r) => setItems(r.data));
   useEffect(() => { load(); }, []);
+  const filtered = items.filter((r) => (r.title + r.subject + r.description).toLowerCase().includes(q.toLowerCase()));
   const create = async (e) => { e.preventDefault(); await api.post("/resources", form); setForm({ title: "", description: "", url: "", subject: "" }); load(); };
   return (
     <>
@@ -20,8 +22,11 @@ export default function Resources() {
           <button className="btn">Share</button>
         </form>
       </div>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <input className="input" placeholder="Search resources by title or subject..." value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
       <div className="grid">
-        {items.map((r) => (
+        {filtered.map((r) => (
           <div className="item" key={r._id}>
             <h3>{r.title}</h3>
             <p className="muted2">{r.subject}</p>
