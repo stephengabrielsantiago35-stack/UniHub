@@ -23,7 +23,7 @@ export default function Board() {
           <button className="btn">Post</button>
         </form>
       </div>
-      <div className="card" style={{ marginBottom: 16 }}>
+      <div className="card card-spacing">
         <input className="input" placeholder="Search posts..." value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       {filtered.map((p) => (
@@ -31,9 +31,9 @@ export default function Board() {
           <h3>{p.title}</h3>
           <p className="muted2">by {p.author?.name} — {new Date(p.createdAt).toLocaleString()}</p>
           <p>{p.body}</p>
-          <div style={{ marginTop: 12 }}>
+          <div className="mt-12">
             {p.replies?.map((r, i) => (
-              <div key={i} className="item" style={{ marginBottom: 6 }}>
+              <div key={i} className="item mb-6">
                 <strong>{r.author?.name || "User"}:</strong> {r.body}
               </div>
             ))}

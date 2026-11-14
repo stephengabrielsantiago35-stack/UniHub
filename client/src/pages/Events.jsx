@@ -23,7 +23,7 @@ export default function Events() {
           <button className="btn">Add</button>
         </form>
       </div>
-      <div className="card" style={{ marginBottom: 16 }}>
+      <div className="card card-spacing">
         <input className="input" placeholder="Search events..." value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div className="grid">

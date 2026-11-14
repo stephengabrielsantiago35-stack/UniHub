@@ -31,10 +31,10 @@ export default function Assignments() {
           <button className="btn">Add</button>
         </form>
       </div>
-      <div className="card" style={{ marginBottom: 16 }}>
+      <div className="card card-spacing">
         <div className="row">
           <input className="input" placeholder="Search assignments..." value={q} onChange={(e) => setQ(e.target.value)} />
-          <select className="input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ maxWidth: 180 }}>
+          <select className="input input-compact" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
             <option value="all">All statuses</option><option value="todo">To do</option><option value="in-progress">In progress</option><option value="done">Done</option>
           </select>
         </div>
@@ -48,7 +48,7 @@ export default function Assignments() {
             <select value={a.status} onChange={(e) => updateStatus(a._id, e.target.value)} className="input">
               <option value="todo">To do</option><option value="in-progress">In progress</option><option value="done">Done</option>
             </select>
-            <button className="btn" style={{ background: "#ff3b30" }} onClick={() => remove(a._id)}>Delete</button>
+            <button className="btn btn-danger" onClick={() => remove(a._id)}>Delete</button>
           </div>
         ))}
       </div>

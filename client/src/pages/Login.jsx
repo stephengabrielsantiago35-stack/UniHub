@@ -17,13 +17,13 @@ export default function Login() {
       <div className="auth-card">
         <h1>Welcome back</h1>
         <p className="subtitle">Sign in to UniHub</p>
-        {err && <p style={{ color: "red", marginBottom: 12 }}>{err}</p>}
+        {err && <p className="error-text">{err}</p>}
         <form onSubmit={submit}>
           <input className="input" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <input className="input" type="password" placeholder="Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
-          <button className="btn" style={{ width: "100%" }}>Login</button>
+          <button className="btn btn-full">Login</button>
         </form>
-        <p className="muted2" style={{ marginTop: 12 }}>No account? <Link to="/register">Register</Link></p>
+        <p className="muted2 mt-12">No account? <Link to="/register">Register</Link></p>
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ export default function Dashboard() {
         <h3>Upcoming Deadlines</h3>
         {data.assignments.length === 0 ? <p className="muted2">No assignments yet.</p> :
           data.assignments.slice(0, 5).map((a) => (
-            <div key={a._id} className="item" style={{ marginBottom: 8 }}>
+            <div key={a._id} className="item">
               <strong>{a.title}</strong> <span className="muted2">({a.module})</span>
               <div className="muted2">Due: {new Date(a.dueDate).toLocaleDateString()} — {a.status}</div>
             </div>

@@ -22,7 +22,7 @@ export default function Resources() {
           <button className="btn">Share</button>
         </form>
       </div>
-      <div className="card" style={{ marginBottom: 16 }}>
+      <div className="card card-spacing">
         <input className="input" placeholder="Search resources by title or subject..." value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div className="grid">
