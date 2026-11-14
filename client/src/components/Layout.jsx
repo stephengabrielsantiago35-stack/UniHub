@@ -15,12 +15,12 @@ export default function Layout() {
           <h2>UniHub</h2>
         </div>
         <div className="userchip">Signed in as <strong>{user?.name}</strong></div>
-        {link("/", "📊 Dashboard")}
-        {link("/groups", "👥 Study Groups")}
-        {link("/events", "📅 Events")}
-        {link("/assignments", "📝 Assignments")}
-        {link("/board", "💬 Discussion")}
-        {link("/resources", "📚 Resources")}
+        {link("/", "Dashboard")}
+        {link("/groups", "Study Groups")}
+        {link("/events", "Events")}
+        {link("/assignments", "Assignments")}
+        {link("/board", "Discussion")}
+        {link("/resources", "Resources")}
         <button className="logout" onClick={() => { logout(); nav("/login"); }}>Sign out</button>
       </aside>
       <main className="content"><Outlet /></main>
